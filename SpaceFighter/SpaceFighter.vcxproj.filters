@@ -107,6 +107,9 @@
     <ClCompile Include="BossProjectile.cpp">
       <Filter>Source Files\Game Objects\Weapons</Filter>
     </ClCompile>
+    <ClCompile Include="BossBlaster.cpp">
+      <Filter>Source Files\Game Objects\Weapons</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="MainMenuScreen.h">
@@ -167,6 +170,9 @@
       <Filter>Source Files\Game Objects\Ships</Filter>
     </ClInclude>
     <ClInclude Include="BossProjectile.h">
+      <Filter>Source Files\Game Objects\Weapons</Filter>
+    </ClInclude>
+    <ClInclude Include="BossBlaster.h">
       <Filter>Source Files\Game Objects\Weapons</Filter>
     </ClInclude>
   </ItemGroup>
