@@ -17,5 +17,9 @@ private:
 	//variables
 	bool isNextStage;
 	Texture* m_pTexture;
+	int m_s2attackcd = 8;
+	int m_TimeAtLastAttack = 0;
+	float m_FireRate = 0.5;
+	float m_TimeAtLastShot = 0;
+	float m_attackDuration = 4;
 };
-

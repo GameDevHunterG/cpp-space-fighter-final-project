@@ -16,7 +16,6 @@ void BossBioShip::Hit(const float damage) {
 		NextStage();
 	}
 
-	Weapon* pWeapon = Ship::GetWeapon("Boss Weapon");//gets the weapon
 	FireWeapons(TriggerType::Primary);
 }
 
@@ -33,6 +32,21 @@ void BossBioShip::Update(const GameTime& gameTime) {
 		float x = xc - w * cosf((Math::PI * 2) * gameTime.GetTotalTime() / T), y = baseline - h * powf(sinf((Math::PI * 2) * gameTime.GetTotalTime() / T), 2);
 		TranslatePosition(x, y);
 
+		if (isNextStage) {
+			if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_s2attackcd) {
+				SetInvulnurable();
+				if (gameTime.GetTotalTime() - m_FireRate > m_TimeAtLastShot) {
+					FireWeapons(TriggerType::Primary);
+					m_TimeAtLastShot = gameTime.GetTotalTime();
+				}
+				if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_attackDuration) {
+					SetInvulnurable(false);
+					m_TimeAtLastAttack = gameTime.GetTotalTime();
+				}
+			}
+		}
+		
+
 		if (!IsOnScreen()) Deactivate();
 	}
 
@@ -40,7 +54,6 @@ void BossBioShip::Update(const GameTime& gameTime) {
 }
 
 void BossBioShip::NextStage() {
-	IsInvulnurable();
 	GetCurrentLevel()->SpawnExplosion(this);
 	isNextStage = true;
 }
