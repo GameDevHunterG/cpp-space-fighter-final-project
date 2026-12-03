@@ -54,10 +54,10 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	position.Set(bossPosition * Game::GetScreenWidth(), -pBossTexture->GetCenter().Y);
 
 	BossBioShip* pBoss = new BossBioShip();
-	//pBoss->SetTexture(pBossTexture);
-	//pBoss->SetCurentLevel(this);
-	//pBoss->Initialize(position, (float)delay);
-	//AddGameObject(pBoss);
+	pBoss->SetTexture(pBossTexture);
+	pBoss->SetCurrentLevel(this);
+	pBoss->Initialize(position, (float)delay);
+	AddGameObject(pBoss);
 
 	// Setup background
 	SetBackground(resourceManager.Load<Texture>("Textures\\SpaceBackground01.png"));
