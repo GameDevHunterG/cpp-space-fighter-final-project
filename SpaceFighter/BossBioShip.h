@@ -5,6 +5,8 @@ class BossBioShip : Ship
 public:
 	BossBioShip();
 	virtual ~BossBioShip() {}
+	virtual void SetTexture(Texture* pTexture) { m_pTexture = pTexture; }
+	virtual void Initialize(const Vector2 position, const double delaySeconds);
 	virtual void Hit(const float damage);
 	virtual void Draw(SpriteBatch& spriteBatch);
 	virtual void Update(const GameTime& gameTime);
@@ -22,4 +24,5 @@ private:
 	float m_FireRate = 0.5;
 	float m_TimeAtLastShot = 0;
 	float m_attackDuration = 4;
+	double m_delaySeconds = 0;
 };

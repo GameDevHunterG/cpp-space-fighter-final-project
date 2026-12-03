@@ -7,6 +7,7 @@ BossBioShip::BossBioShip() {
 	SetMaxHitPoints(8);
 	SetCollisionRadius(30);
 	isNextStage = false;
+	m_pTexture = nullptr;
 }
 
 void BossBioShip::Hit(const float damage) {
@@ -20,6 +21,14 @@ void BossBioShip::Hit(const float damage) {
 }
 
 void BossBioShip::Update(const GameTime& gameTime) {
+
+	if (m_delaySeconds > 0) {
+		m_delaySeconds -= gameTime.GetElapsedTime();
+		if (m_delaySeconds <= 0) {
+			GameObject::Activate();
+		}
+	}
+
 	if (IsActive()) {
 		// Adjustments for boss movement
 		float T = 3.0f;								// seconds for full trace
@@ -73,4 +82,12 @@ void BossBioShip::loadcontent(ResourceManager& resourceManager) {
 	AudioSample* pAudio = resourceManager.Load<AudioSample>("Audio\\Effects\\Laser.wav");
 	pAudio->SetVolume(0.5f);
 	GetWeapon("Main Blaster")->SetFireSound(pAudio);
+}
+
+void BossBioShip::Initialize(const Vector2 position, const double delaySeconds)
+{
+	SetPosition(position);
+	m_delaySeconds = delaySeconds;
+
+	Ship::Initialize();
 }
