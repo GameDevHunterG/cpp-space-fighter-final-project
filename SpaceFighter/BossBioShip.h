@@ -1,6 +1,6 @@
 #pragma once
 #include "Ship.h"
-class BossBioShip : Ship
+class BossBioShip : public Ship
 {
 public:
 	BossBioShip();
