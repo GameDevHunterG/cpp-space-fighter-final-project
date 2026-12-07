@@ -1,22 +1,23 @@
 #include "BossBioShip.h"
 #include "Level.h"
 #include "Weapon.h"
+#include <iostream>
 
 BossBioShip::BossBioShip() {
 	SetSpeed(100);
 	SetMaxHitPoints(8);
-	SetCollisionRadius(30);
+	SetCollisionRadius(20);
 	isNextStage = false;
 	m_pTexture = nullptr;
 }
 
 void BossBioShip::Hit(const float damage) {
 	Ship::Hit(damage);//do damage to ship
-
+	std::cout << "Thats a hit on the boss!\n";
 	if (GetHitPoints() == 4) {
 		NextStage();
 	}
-
+	
 	FireWeapons(TriggerType::Primary);
 }
 
@@ -30,33 +31,27 @@ void BossBioShip::Update(const GameTime& gameTime) {
 	}
 
 	if (IsActive()) {
-		// Adjustments for boss movement
-		float T = 3.0f;								// seconds for full trace
-		float w = Game::GetScreenWidth()/4;			// one side width of trace
-		float h = Game::GetScreenHeight()/9;		// highest height
-		float xc = Game::GetScreenCenter().X;		// center x
-		float baseline = Game::GetScreenHeight()/8;	// lowest height
 
-		// Equation for height
-		float x = xc - w * cosf((Math::PI * 2) * gameTime.GetTotalTime() / T), y = baseline - h * powf(sinf((Math::PI * 2) * gameTime.GetTotalTime() / T), 2);
-		TranslatePosition(x, y);
+		// Equation
+		float t = gameTime.GetTotalTime(), k = 6.2831853f / m_T, vx = sinf(k * t) * m_w * k, vy = sinf(k * t * 2) * m_h * k;
+		TranslatePosition(vx, vy);
 
 		if (isNextStage) {
 			if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_s2attackcd) {
-				SetInvulnurable();
+				//SetInvulnurable();
 				if (gameTime.GetTotalTime() - m_FireRate > m_TimeAtLastShot) {
 					FireWeapons(TriggerType::Primary);
 					m_TimeAtLastShot = gameTime.GetTotalTime();
 				}
 				if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_attackDuration) {
-					SetInvulnurable(false);
+					//SetInvulnurable(false);
 					m_TimeAtLastAttack = gameTime.GetTotalTime();
 				}
 			}
 		}
 		
 
-		if (!IsOnScreen()) Deactivate();
+		if (!IsOnScreen()) { Deactivate(); }
 	}
 
 	Ship::Update(gameTime);
@@ -77,8 +72,6 @@ void BossBioShip::Draw(SpriteBatch& spriteBatch)
 }
 
 void BossBioShip::loadcontent(ResourceManager& resourceManager) {
-	m_pTexture = resourceManager.Load<Texture>("Textures\\BioEnemyShip.png");
-
 	AudioSample* pAudio = resourceManager.Load<AudioSample>("Audio\\Effects\\Laser.wav");
 	pAudio->SetVolume(0.5f);
 	GetWeapon("Main Blaster")->SetFireSound(pAudio);
@@ -86,7 +79,8 @@ void BossBioShip::loadcontent(ResourceManager& resourceManager) {
 
 void BossBioShip::Initialize(const Vector2 position, const double delaySeconds)
 {
-	SetPosition(position);
+	SetPosition(position.X, position.Y + 150);
+	//SetPosition((Game::GetScreenWidth() * 0.5) + 50, 150);
 	m_delaySeconds = delaySeconds;
 
 	Ship::Initialize();

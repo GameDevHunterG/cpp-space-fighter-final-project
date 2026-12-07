@@ -25,4 +25,9 @@ private:
 	float m_TimeAtLastShot = 0;
 	float m_attackDuration = 4;
 	double m_delaySeconds = 0;
+
+	// boss movement controls
+	float m_w = 4; //half-width
+	float m_h = 1.5; //peak height
+	float m_T = 6; //length of trip
 };
