@@ -12,7 +12,7 @@ public:
 	virtual void Update(const GameTime& gameTime);
 	virtual bool GetStage2() { return isNextStage; }
 	virtual void loadcontent(ResourceManager& resourceManager);
-	virtual CollisionType GetCollisionType() const { return (CollisionType::Enemy); }
+	virtual CollisionType GetCollisionType() const { return CollisionType::Enemy | CollisionType::Ship; }
 private:
 	virtual void NextStage();
 

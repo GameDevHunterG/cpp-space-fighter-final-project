@@ -6,7 +6,7 @@
 BossBioShip::BossBioShip() {
 	SetSpeed(100);
 	SetMaxHitPoints(8);
-	SetCollisionRadius(20);
+	SetCollisionRadius(120);
 	isNextStage = false;
 	m_pTexture = nullptr;
 }
