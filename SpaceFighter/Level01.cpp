@@ -3,6 +3,7 @@
 #include "Level01.h"
 #include "BioEnemyShip.h"
 #include "BossBioShip.h"
+#include "BossBlaster.h"
 
 
 void Level01::LoadContent(ResourceManager& resourceManager)
@@ -56,6 +57,18 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	BossBioShip* pBoss = new BossBioShip();
 	pBoss->SetTexture(pBossTexture);
 	pBoss->SetCurrentLevel(this);
+
+	// setup boss weapon
+	BossBlaster* pBossBlaster = new BossBlaster("Main Blaster");
+	std::vector<BossProjectile*>* pBossProjectiles = new std::vector<BossProjectile*>;
+	for (int i = 0; i < 100; i++)
+	{
+		BossProjectile* pProjectile = new BossProjectile();
+		pBossProjectiles->push_back(pProjectile);
+	}
+	pBossBlaster->SetProjectilePool(pBossProjectiles);
+
+	pBoss->AttachItem(pBossBlaster, position);
 	pBoss->Initialize(position, (float)delay);
 	AddGameObject(pBoss);
 

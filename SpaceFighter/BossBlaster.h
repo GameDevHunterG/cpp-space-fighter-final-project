@@ -4,7 +4,7 @@
 class BossBlaster : public Weapon
 {
 public:
-	BossBlaster(const std::string &key) : Weapon(key, false, true, TriggerType::None) {  }
+	BossBlaster(const std::string &key) : Weapon(key, false, true, TriggerType::Primary) {  }
 	virtual ~BossBlaster() {  }
 
 	virtual void SetProjectilePool(std::vector<BossProjectile*>* pProjectiles) { m_pProjectiles = pProjectiles; }
@@ -13,7 +13,7 @@ public:
 
 	virtual bool CanFire() const { return m_cooldown <= 0; }
 
-	virtual float SetCooldownSeconds(const float seconds) { m_cooldownSeconds = seconds; }
+	virtual void SetCooldownSeconds(const float seconds) { m_cooldownSeconds = seconds; }
 
 	virtual void Update(GameTime& gameTime);
 
