@@ -60,15 +60,18 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 
 	// setup boss weapon
 	BossBlaster* pBossBlaster = new BossBlaster("Main Blaster");
+	Texture* pBossProjectile = resourceManager.Load<Texture>("Textures\\Bullet.png");
 	std::vector<BossProjectile*>* pBossProjectiles = new std::vector<BossProjectile*>;
 	for (int i = 0; i < 100; i++)
 	{
 		BossProjectile* pProjectile = new BossProjectile();
+		pProjectile->SetTexture(pBossProjectile);
 		pBossProjectiles->push_back(pProjectile);
+		AddGameObject(pProjectile);
 	}
 	pBossBlaster->SetProjectilePool(pBossProjectiles);
 
-	pBoss->AttachItem(pBossBlaster, position);
+	pBoss->AttachItem(pBossBlaster, Vector2::UNIT_Y * -20);
 	pBoss->Initialize(position, (float)delay);
 	AddGameObject(pBoss);
 

@@ -22,6 +22,6 @@ public:
 private:
 	std::vector<BossProjectile*>* m_pProjectiles = nullptr;
 	float m_cooldown = 0;
-	float m_cooldownSeconds = 0.35;
+	float m_cooldownSeconds = 0.0;
 };
 
