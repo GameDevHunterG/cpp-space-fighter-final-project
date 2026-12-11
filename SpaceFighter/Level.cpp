@@ -3,6 +3,7 @@
 #include "EnemyShip.h"
 #include "Blaster.h"
 #include "GameplayScreen.h"
+#include "BossProjectile.h"
 
 std::vector<Explosion *> Level::s_explosions;
 
@@ -28,6 +29,14 @@ void PlayerCollidesWithEnemy(GameObject *pObject1, GameObject *pObject2)
 	pEnemyShip->Hit(std::numeric_limits<float>::max());
 }
 
+void BossShootsPlayer(GameObject* pObject1, GameObject* pObject2) 
+{
+	bool m = pObject1->HasMask(CollisionType::Player);
+	PlayerShip* pPlayerShip = (PlayerShip*)((m) ? pObject1 : pObject2);
+	BossProjectile* pBossProjectile = (BossProjectile*)((!m) ? pObject1 : pObject2);
+	pPlayerShip->Hit(pBossProjectile->GetDamage());
+	pBossProjectile->Deactivate();
+}
 
 Level::Level()
 {
@@ -66,10 +75,12 @@ Level::Level()
 	CollisionType playerShip = (CollisionType::Player | CollisionType::Ship);
 	CollisionType playerProjectile = (CollisionType::Player | CollisionType::Projectile);
 	CollisionType enemyShip = (CollisionType::Enemy | CollisionType::Ship);
+	CollisionType bossProjectile = (CollisionType::Enemy | CollisionType::Projectile);
 
 	pC->AddNonCollisionType(playerShip, playerProjectile);
 	pC->AddCollisionType(playerProjectile, enemyShip, PlayerShootsEnemy);
 	pC->AddCollisionType(playerShip, enemyShip, PlayerCollidesWithEnemy);
+	pC->AddCollisionType(bossProjectile, playerShip, BossShootsPlayer);
 }
 
 Level::~Level()
