@@ -5,7 +5,7 @@
 
 BossBioShip::BossBioShip() {
 	SetSpeed(100);
-	SetMaxHitPoints(8);
+	SetMaxHitPoints(12);
 	SetCollisionRadius(120);
 	isNextStage = false;
 	m_pTexture = nullptr;
@@ -14,7 +14,7 @@ BossBioShip::BossBioShip() {
 void BossBioShip::Hit(const float damage) {
 	Ship::Hit(damage);//do damage to ship
 	std::cout << "Thats a hit on the boss!\n";
-	if (GetHitPoints() == 4) {
+	if (GetHitPoints() == 6) {
 		NextStage();
 	}
 	
@@ -38,13 +38,13 @@ void BossBioShip::Update(const GameTime& gameTime) {
 
 		if (isNextStage) {
 			if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_s2attackcd) {
-				//SetInvulnurable();
+				SetInvulnurable();
 				if (gameTime.GetTotalTime() - m_FireRate > m_TimeAtLastShot) {
 					FireWeapons(TriggerType::Primary);
 					m_TimeAtLastShot = gameTime.GetTotalTime();
 				}
 				if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_attackDuration) {
-					//SetInvulnurable(false);
+					SetInvulnurable(false);
 					m_TimeAtLastAttack = gameTime.GetTotalTime();
 				}
 			}
