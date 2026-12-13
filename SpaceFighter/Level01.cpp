@@ -71,7 +71,7 @@ void Level01::LoadContent(ResourceManager& resourceManager)
 	pBossBlaster->SetProjectilePool(pBossProjectiles);
 
 	BossProjectile::SetBossTexture(pBossProjectile);
-	pBoss->AttachItem(pBossBlaster, Vector2::UNIT_Y * -20);
+	pBoss->AttachItem(pBossBlaster, Vector2::UNIT_Y * 20);
 	pBoss->Initialize(position, (float)delay);
 	AddGameObject(pBoss);
 
