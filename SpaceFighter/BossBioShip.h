@@ -19,12 +19,15 @@ private:
 	//variables
 	bool isNextStage;
 	Texture* m_pTexture;
-	int m_s2attackcd = 8;
-	int m_TimeAtLastAttack = 0;
-	float m_FireRate = 0.5;
-	float m_TimeAtLastShot = 0;
-	float m_attackDuration = 4;
-	double m_delaySeconds = 0;
+	float m_delaySeconds = 0;
+	
+	//cooldown data
+	float cd_s_attackDur = 6;
+	float cd_attackDur = 0;
+	float cd_s_attack = 4;
+	float cd_attack = 0;
+	float cd_s_fire = 0.25;
+	float cd_fire = 0;
 
 	// boss movement controls
 	float m_w = 4; //half-width

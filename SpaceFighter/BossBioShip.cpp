@@ -37,16 +37,25 @@ void BossBioShip::Update(const GameTime& gameTime) {
 		TranslatePosition(vx, vy);
 
 		if (isNextStage) {
-			if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_s2attackcd) {
+			if (cd_attack >= cd_s_attack) {
 				SetInvulnurable();
-				if (gameTime.GetTotalTime() - m_FireRate > m_TimeAtLastShot) {
+				if (cd_fire >= cd_s_fire) {
 					FireWeapons(TriggerType::Primary);
-					m_TimeAtLastShot = gameTime.GetTotalTime();
+					cd_fire = 0;
 				}
-				if (gameTime.GetTotalTime() - m_TimeAtLastAttack > m_attackDuration) {
-					SetInvulnurable(false);
-					m_TimeAtLastAttack = gameTime.GetTotalTime();
+				else {
+					cd_fire += gameTime.GetElapsedTime();
 				}
+				if (cd_attackDur >= cd_s_attackDur){
+					cd_attack = 0;
+				}
+				else {
+					cd_attackDur += gameTime.GetElapsedTime();
+				}
+			}
+			else {
+				SetInvulnurable(false);
+				cd_attack += gameTime.GetElapsedTime();
 			}
 		}
 		
